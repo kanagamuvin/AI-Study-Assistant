@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduMind AI | AI Student Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">✦</div><div><h1>EduMind AI</h1><span>AI Student Assistant</span></div></div>
+      <button class="new-chat" id="newChatBtn">＋ New Chat</button>
+      <div class="side-label">QUICK PROMPTS</div>
+      <button class="prompt" data-prompt="Explain Python in simple words">🐍 Explain Python</button>
+      <button class="prompt" data-prompt="Give me a study timetable for exams">📅 Study timetable</button>
+      <button class="prompt" data-prompt="What is machine learning?">🤖 What is Machine Learning?</button>
+      <button class="prompt" data-prompt="Give me five HTML interview questions">💻 HTML questions</button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Your study assistant is ready</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="mobile-brand">✦ StudyBuddy</div><p>Learn something new today</p></div>
+        <div class="mode-pill"><span class="status-dot"></span><span id="modeText">Demo mode</span></div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <p class="eyebrow">YOUR PERSONAL STUDY PARTNER</p>
+          <h2>Hey there, learner! 👋</h2>
+          <p class="welcome-copy">What would you like to learn today? Ask a question and I'll help you understand it.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain the basics of Python with an example"><b>🐍 Learn Python</b><span>Start with the basics</span></button>
+            <button class="suggestion" data-prompt="Explain computer networks in simple words"><b>🌐 Computer Networks</b><span>Understand networking</span></button>
+            <button class="suggestion" data-prompt="Give me a simple daily study plan"><b>🎯 Study Plan</b><span>Organise your day</span></button>
+            <button class="suggestion" data-prompt="Ask me five basic computer science quiz questions"><b>🧠 Quick Quiz</b><span>Test your knowledge</span></button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Ask StudyBuddy anything..." aria-label="Your question"></textarea>
+          <button type="submit" id="sendBtn" aria-label="Send message">➤</button>
+        </form>
+        <p class="disclaimer">StudyBuddy can make mistakes. Check important information with your teacher or textbook.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
